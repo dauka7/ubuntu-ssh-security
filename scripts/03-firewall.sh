@@ -6,6 +6,6 @@ if [[ $EUID -ne 0 ]]; then echo "sudo арқылы іске қосыңыз"; exi
 
 ufw default deny incoming
 ufw default allow outgoing
-ufw allow OpenSSH        # SSH ережесі enable-ге дейін қосылады
+ufw limit OpenSSH        # SSH ережесі enable-ге дейін қосылады; limit = 30 сек ішінде 6+ қосылымды шектейді
 ufw --force enable
 ufw status verbose

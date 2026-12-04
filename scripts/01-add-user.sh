@@ -15,7 +15,8 @@ if ! id "$USER_NAME" &>/dev/null; then
   echo "Пайдаланушы жасалды: $USER_NAME (пароль орнатылмаған, тек кілтпен кіреді)"
 fi
 
-usermod -aG sudo "$USER_NAME"
+getent group sshusers >/dev/null || groupadd sshusers
+usermod -aG sudo,sshusers "$USER_NAME"
 install -d -m 700 -o "$USER_NAME" -g "$USER_NAME" "/home/$USER_NAME/.ssh"
 install -m 600 -o "$USER_NAME" -g "$USER_NAME" "$SRC_KEYS" "/home/$USER_NAME/.ssh/authorized_keys"
 

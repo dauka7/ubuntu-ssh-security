@@ -12,6 +12,13 @@ if [[ -z "$TARGET_USER" || ! -s "/home/$TARGET_USER/.ssh/authorized_keys" ]]; th
   exit 1
 fi
 
+# AllowGroups қосылғандықтан, пайдаланушы sshusers тобында болуы тиіс (құлыпталып қалмау үшін)
+getent group sshusers >/dev/null || groupadd sshusers
+if ! id -nG "$TARGET_USER" | tr ' ' '\n' | grep -qx sshusers; then
+  echo "$TARGET_USER sshusers тобында жоқ. Орындаңыз: sudo usermod -aG sshusers $TARGET_USER"
+  exit 1
+fi
+
 CONF=/etc/ssh/sshd_config.d/99-hardening.conf
 cat > "$CONF" <<'EOF'
 PasswordAuthentication no
@@ -21,6 +28,7 @@ KbdInteractiveAuthentication no
 MaxAuthTries 3
 LoginGraceTime 30
 X11Forwarding no
+AllowGroups sshusers
 EOF
 
 if sshd -t; then
