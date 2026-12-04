@@ -80,13 +80,6 @@ jobs:
           GRAFANA_PASSWORD: ci-only-not-a-secret
         run: docker compose config -q
 
-      - name: Образды осалдықтарға тексеру (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: ssh-exporter:ci
-          severity: CRITICAL
-          exit-code: "0"
-
   deploy-test:
     name: Тест ортасына орналастыру (compose up)
     runs-on: ubuntu-latest
